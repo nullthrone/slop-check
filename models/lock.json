@@ -1,8 +1,8 @@
 {
   "version": 1,
-  "resolved_at": "2026-11-23T15:20:20Z",
+  "resolved_at": "2026-11-30T16:10:03Z",
   "source": "https://openrouter.ai/api/v1/models",
-  "models_seen": 477,
+  "models_seen": 468,
   "roles": {
     "generators": [
       {
@@ -142,15 +142,15 @@
         "canonical_slug": "deepseek/deepseek-v4.1-flash-20260910",
         "created": 1789021285,
         "pricing": {
-          "prompt": 4.98e-08,
-          "completion": 1.992e-07,
-          "input_cache_read": 9.96e-10
+          "prompt": 5.1e-08,
+          "completion": 5.67e-07,
+          "input_cache_read": 1.8e-08
         },
         "via": "match",
         "selector": "^deepseek/deepseek-v[0-9.]+-flash$",
         "docs_per_language": 200,
         "context_length": 1048576,
-        "max_completion_tokens": 393216,
+        "max_completion_tokens": 943718,
         "reasoning": {
           "mandatory": false,
           "default_enabled": true,
@@ -537,14 +537,14 @@
         "canonical_slug": "deepseek/deepseek-v4.1-flash-20260910",
         "created": 1789021285,
         "pricing": {
-          "prompt": 4.98e-08,
-          "completion": 1.992e-07,
-          "input_cache_read": 9.96e-10
+          "prompt": 5.1e-08,
+          "completion": 5.67e-07,
+          "input_cache_read": 1.8e-08
         },
         "via": "match",
         "selector": "^deepseek/deepseek-v[0-9.]+-flash$",
         "context_length": 1048576,
-        "max_completion_tokens": 393216,
+        "max_completion_tokens": 943718,
         "reasoning": {
           "mandatory": false,
           "default_enabled": true,
@@ -626,7 +626,10 @@
       }
     ]
   },
-  "changes": [],
+  "changes": [
+    "conformance/deepseek/cheap: deepseek/deepseek-v4.1-flash pricing {'prompt': 4.98e-08, 'completion': 1.992e-07, 'input_cache_read': 9.96e-10} -> {'prompt': 5.1e-08, 'completion': 5.67e-07, 'input_cache_read': 1.8e-08}",
+    "generators/deepseek/cheap: deepseek/deepseek-v4.1-flash pricing {'prompt': 4.98e-08, 'completion': 1.992e-07, 'input_cache_read': 9.96e-10} -> {'prompt': 5.1e-08, 'completion': 5.67e-07, 'input_cache_read': 1.8e-08}"
+  ],
   "errors": [],
   "notes": []
 }
