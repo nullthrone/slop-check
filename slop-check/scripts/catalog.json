@@ -1,6 +1,6 @@
 {
-  "catalog_version": "2026.11.30",
-  "generated_at": "2026-11-30T19:46:14Z",
+  "catalog_version": "2026.12.03",
+  "generated_at": "2026-12-03T08:22:31Z",
   "short_text_max_words": 150,
   "verdict_thresholds": {
     "yellow": 2.0,
