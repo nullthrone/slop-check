@@ -47,8 +47,9 @@ Settings > Actions > General:
 
 - Workflow permissions: read access for the `contents` and `packages` permissions (the restricted
   setting). Every workflow requests the permissions it needs per job.
-- "Allow GitHub Actions to create and approve pull requests": leave it off. No workflow creates
-  or approves pull requests.
+- "Allow GitHub Actions to create and approve pull requests": turn it on. release-please.yml opens
+  the release pull request with the workflow token. No workflow approves pull requests; an approval
+  by the workflow token would not count as a code-owner review either.
 - Approval for running fork pull request workflows from contributors: "Require approval for
   first-time contributors". Every passing ci run of a pull request that changes an `llm` pattern
   starts llm-eval, which spends up to the per-pull-request cap, so the weaker setting lets any
@@ -78,8 +79,16 @@ settings above, start the bots in this order from the Actions tab (Run workflow)
 1. models: writes `models/lock.json` to `data`.
 2. measure: fetches the human corpus, generates the AI corpus, measures every pattern, opens the
    issue "Measurement report YYYY-MM" and dispatches release with the tag `catalog-YYYY.MM.DD`.
-3. release: runs from that dispatch and fills `dist` plus the first GitHub release. A tag `v*` on
-   `main` also creates a release.
+3. release: runs from that dispatch and fills `dist` plus the first GitHub release.
+
+Versioned releases (`v*`) come from release-please (release-please.yml). It keeps a release pull
+request open on `main` that bumps `pyproject.toml` and both `__version__` strings and writes
+`CHANGELOG.md` from the Conventional Commits since the last release. The workflow token opens it,
+so it starts no checks: close and reopen it, wait for `ci-gate` and `llm-gate`, then merge it
+(it touches protected paths and gets `needs-owner`). The merge creates the tag and the GitHub
+release and calls release.yml with the tag, which uploads the assets. If release-please updates
+the pull request afterwards, close and reopen it again. A tag `v*` pushed by hand still creates a
+release.
 
 The README and the site link to `releases/latest/download/slop-check.zip` and
 `releases/latest/download/system-prompt.md`, so these links work once the first release exists.

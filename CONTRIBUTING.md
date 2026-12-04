@@ -25,6 +25,10 @@ thresholds, skill instructions) wait for a review by the code owner.
 - Repository text is English. Examples, word lists and regular expressions stay in their own
   language.
 - Examples must not contain personal data. Shorten or paraphrase quotes from private messages.
+- Pull request titles follow [Conventional Commits](https://www.conventionalcommits.org/)
+  (`feat: add …`, `fix: …`, `docs: …`). Pull requests merge by squash with the title as the commit
+  message, and release-please reads those messages to pick the next version and write the release
+  notes; a title without a type is left out of releases.
 
 ## Local checks
 
