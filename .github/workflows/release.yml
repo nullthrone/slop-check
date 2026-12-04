@@ -1,6 +1,7 @@
 # Build the skill package with the current measurements and publish it.
 # - Builds of main replace the tree of the orphan branch "dist" (slop-check/ and exports/).
-# - Tags v* and dispatches with release_tag create a GitHub release with the assets
+# - Tags v*, dispatches with release_tag and calls from release-please.yml (input tag, after
+#   release-please created the tag and the release) create or update a GitHub release with the assets
 #   slop-check.zip, slop-check-flat.zip, slop-check-lite.zip, system-prompt.md, instructions.md
 #   and knowledge.md (the README and the site link to them).
 # The daily schedule is a safety net: merges done by auto-merge that was enabled with the
@@ -26,11 +27,17 @@ on:
         description: Also create a GitHub release with this tag (empty for a dist build only)
         type: string
         default: ""
+  workflow_call:
+    inputs:
+      tag:
+        description: Release tag (v*) that release-please created
+        required: true
+        type: string
 
 permissions: {}
 
 concurrency:
-  group: release-${{ github.ref }}
+  group: release-${{ inputs.tag || github.ref }}
   cancel-in-progress: false
 
 jobs:
@@ -42,10 +49,13 @@ jobs:
       contents: write
     env:
       GH_TOKEN: ${{ github.token }}
-      RELEASE_TAG: ${{ github.ref_type == 'tag' && github.ref_name || inputs.release_tag }}
-      IS_MAIN: ${{ github.ref == format('refs/heads/{0}', github.event.repository.default_branch) }}
+      RELEASE_TAG: ${{ inputs.tag || (github.ref_type == 'tag' && github.ref_name) || inputs.release_tag }}
+      # a call from release-please.yml builds the tag only; the push of the merge rebuilds dist
+      IS_MAIN: ${{ !inputs.tag && github.ref == format('refs/heads/{0}', github.event.repository.default_branch) }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ inputs.tag || github.ref }}
 
       - name: Read branch data
         id: data

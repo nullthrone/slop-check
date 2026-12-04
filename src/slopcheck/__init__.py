@@ -7,4 +7,4 @@ Public API:
     from slopcheck.report import render_markdown, render_json
 """
 
-__version__ = "0.1.0"
+__version__ = "0.1.0"  # x-release-please-version

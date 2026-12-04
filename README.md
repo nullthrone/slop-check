@@ -79,7 +79,9 @@ Each GitHub release carries three packages and three exports: `slop-check.zip` (
 `slop-check-lite.zip` (no scripts), `instructions.md` (at most 7,500 characters),
 `system-prompt.md` and `knowledge.md`. The `dist` branch holds the unpacked package built from
 the latest `main` and the latest measurement: `slop-check/` and `exports/`. Nothing generated
-is committed to `main`.
+is committed to `main` except the release notes in `CHANGELOG.md`: versioned
+releases (`v*`) come from a release pull request that release-please keeps open and the
+maintainer merges ([docs/maintainers.md](docs/maintainers.md)).
 
 ## How measurement works
 

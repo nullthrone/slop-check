@@ -24,7 +24,7 @@ them in the same pull request.
 | D13 | Repository language is English. Examples, word lists and regexes live in their own language. v1 ships `de` and `en` realizations; language-agnostic patterns (`*`) apply to every language. | Contributors can add a language by adding realizations. |
 | D14 | The weekly research routine opens pull requests against this repository and passes the same gates as any contributor. | Research output becomes reviewable data. |
 | D15 | No hard-coded model IDs. `evals/models.yaml` holds selection rules; a weekly resolver picks concrete OpenRouter models and writes a lockfile to branch `data`. | Renamed, added or retired models are picked up without a code change; every measurement records the exact `canonical_slug` it used. |
-| D16 | The project's home is the `nullthrone` organization: repository `github.com/nullthrone/slop-check`, site `nullthrone.github.io/slop-check`. | Links between files of this repository are relative, so they work in forks and local clones. Absolute links (release downloads, site, issues) point to the canonical home, also inside forks. `ci.yml` runs in any repository context; workflows that publish, deploy, write bot branches, spend budget or run on a schedule (`llm-eval`, `automerge`, `measure`, `models`, `conformance`, `release`, `pages`) run only when `github.repository == 'nullthrone/slop-check'`, so forks stay quiet. |
+| D16 | The project's home is the `nullthrone` organization: repository `github.com/nullthrone/slop-check`, site `nullthrone.github.io/slop-check`. | Links between files of this repository are relative, so they work in forks and local clones. Absolute links (release downloads, site, issues) point to the canonical home, also inside forks. `ci.yml` runs in any repository context; workflows that publish, deploy, write bot branches, spend budget or run on a schedule (`llm-eval`, `automerge`, `measure`, `models`, `conformance`, `release-please`, `release`, `pages`) run only when `github.repository == 'nullthrone/slop-check'`, so forks stay quiet. |
 
 ## 2. Repository layout
 
@@ -501,12 +501,13 @@ The package must satisfy the strictest known runtime (Gemini app, Nov 2026):
 
 | File | Trigger | Privileges | Purpose |
 |------|---------|------------|---------|
-| `ci.yml` | `pull_request`, `push` to main | read-only, no secrets | lint, tests, validate, scored-pattern guard (`slopcheck-dev guard`), fixtures, deterministic empirical gate (dev split), build check, dogfood; final job `ci-gate` |
+| `ci.yml` | `pull_request`, `push` to main, dispatch (release-please starts it on the release PR) | read-only, no secrets | lint, tests, validate, scored-pattern guard (`slopcheck-dev guard`), fixtures, deterministic empirical gate (dev split), build check, dogfood; final job `ci-gate` |
 | `llm-eval.yml` | `workflow_run` of ci (completed with success) | secrets, trusted code from main only | LLM gate for changed `llm` patterns; fetches PR files via API at the head SHA, treats them as data; posts commit status `llm-gate` |
 | `automerge.yml` | `pull_request_target` | `contents: write`, `pull-requests: write`; never checks out PR code | enables auto-merge (squash) only for content-only PRs into `main`; labels PRs touching protected paths `needs-owner` and withholds auto-merge from them |
 | `measure.yml` | monthly schedule (daily in the first week until the month is measured), dispatch | secrets in a read-only job; a separate job without them writes to `data` | corpus refresh, full holdout measurement, report, issue |
 | `conformance.yml` | monthly schedule (daily in its first week until the month has a result), dispatch, push to main touching `skill/` | secrets in a read-only job; a separate job without them writes to `data` | skill conformance across model families |
-| `release.yml` | push to main, dispatch, tags `v*` | write to `dist`, releases | build package with current measurements, publish |
+| `release-please.yml` | push to main | `contents`, `pull-requests`, `issues`, `actions: write`, no secrets | keeps the release PR open; its merge creates tag `v*` and the release, then calls `release.yml` with the tag |
+| `release.yml` | push to main, dispatch, tags `v*`, call from `release-please.yml` | write to `dist`, releases | build package with current measurements, publish |
 | `models.yml` | weekly schedule, dispatch | write to `data`, no secrets needed | resolve model selectors against OpenRouter, commit `models/lock.json` |
 
 Required status checks on `main`: `ci-gate`, `llm-gate`. Code owner review required;
