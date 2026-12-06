@@ -38,7 +38,7 @@ env:
 jobs:
   llm-gate:
     if: >-
-      github.repository == 'nullthrone/slop-check' &&
+      (github.repository == 'nullthrone/slop-check' || github.repository == 't11z/slop-check') &&
       github.event.workflow_run.event == 'pull_request' &&
       github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
@@ -94,7 +94,7 @@ jobs:
 
   judge:
     needs: llm-gate
-    if: github.repository == 'nullthrone/slop-check' && needs.llm-gate.outputs.llm_ids != ''
+    if: (github.repository == 'nullthrone/slop-check' || github.repository == 't11z/slop-check') && needs.llm-gate.outputs.llm_ids != ''
     runs-on: ubuntu-latest
     timeout-minutes: 60
     concurrency:
@@ -227,7 +227,7 @@ jobs:
   displaced:
     needs: [llm-gate, judge]
     if: >-
-      always() && github.repository == 'nullthrone/slop-check' &&
+      always() && (github.repository == 'nullthrone/slop-check' || github.repository == 't11z/slop-check') &&
       needs.llm-gate.outputs.llm_ids != '' && needs.judge.result == 'cancelled'
     runs-on: ubuntu-latest
     timeout-minutes: 5
@@ -251,7 +251,7 @@ jobs:
   # union by entry key and retries on a moved branch tip, so it needs no group of its own.
   record-spend:
     needs: judge
-    if: always() && github.repository == 'nullthrone/slop-check' && needs.judge.outputs.spent == 'true'
+    if: always() && (github.repository == 'nullthrone/slop-check' || github.repository == 't11z/slop-check') && needs.judge.outputs.spent == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:

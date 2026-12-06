@@ -25,7 +25,7 @@ jobs:
   automerge:
     # "edited" matters only when the base branch changed (title or body edits are ignored)
     if: >-
-      github.repository == 'nullthrone/slop-check' &&
+      (github.repository == 'nullthrone/slop-check' || github.repository == 't11z/slop-check') &&
       (github.event.action != 'edited' || github.event.changes.base != null)
     runs-on: ubuntu-latest
     timeout-minutes: 5
