@@ -19,7 +19,7 @@ concurrency:
 jobs:
   build:
     # Forks do not deploy the project site.
-    if: github.repository == 'nullthrone/slop-check'
+    if: (github.repository == 'nullthrone/slop-check' || github.repository == 't11z/slop-check')
     runs-on: ubuntu-latest
     timeout-minutes: 15
     permissions:
@@ -46,7 +46,7 @@ jobs:
           path: ./_site
 
   deploy:
-    if: github.repository == 'nullthrone/slop-check'
+    if: (github.repository == 'nullthrone/slop-check' || github.repository == 't11z/slop-check')
     needs: build
     runs-on: ubuntu-latest
     timeout-minutes: 15

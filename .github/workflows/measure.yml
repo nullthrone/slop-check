@@ -35,7 +35,7 @@ concurrency:
 
 jobs:
   measure:
-    if: github.repository == 'nullthrone/slop-check'
+    if: (github.repository == 'nullthrone/slop-check' || github.repository == 't11z/slop-check')
     runs-on: ubuntu-latest
     timeout-minutes: 300
     permissions:
@@ -154,7 +154,7 @@ jobs:
 
   publish:
     needs: measure
-    if: always() && github.repository == 'nullthrone/slop-check' && needs.measure.outputs.staged == 'true'
+    if: always() && (github.repository == 'nullthrone/slop-check' || github.repository == 't11z/slop-check') && needs.measure.outputs.staged == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 20
     permissions:

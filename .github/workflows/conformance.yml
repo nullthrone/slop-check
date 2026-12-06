@@ -26,7 +26,7 @@ concurrency:
 
 jobs:
   conformance:
-    if: github.repository == 'nullthrone/slop-check'
+    if: (github.repository == 'nullthrone/slop-check' || github.repository == 't11z/slop-check')
     runs-on: ubuntu-latest
     timeout-minutes: 120
     permissions:
@@ -115,7 +115,7 @@ jobs:
 
   publish:
     needs: conformance
-    if: always() && github.repository == 'nullthrone/slop-check' && needs.conformance.outputs.staged == 'true'
+    if: always() && (github.repository == 'nullthrone/slop-check' || github.repository == 't11z/slop-check') && needs.conformance.outputs.staged == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
