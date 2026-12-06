@@ -152,7 +152,7 @@ weight.
 <div class="home-section__body prose" markdown="1">
 
 The pattern files and the engine live in the repository
-[github.com/nullthrone/slop-check]({{ site.repository_url }}). The [usage guide]({{ '/usage/' | relative_url }})
+[github.com/t11z/slop-check]({{ site.repository_url }}). The [usage guide]({{ '/usage/' | relative_url }})
 explains the modes and the report format. The [contribution guide]({{ '/contribute/' | relative_url }})
 explains how new patterns get in.
 

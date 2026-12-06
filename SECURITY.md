@@ -4,7 +4,7 @@
 
 Report vulnerabilities privately through GitHub: open the repository's Security tab, go to
 Advisories and choose "Report a vulnerability", or use
-[this form](https://github.com/nullthrone/slop-check/security/advisories/new) directly. Please do
+[this form](https://github.com/t11z/slop-check/security/advisories/new) directly. Please do
 not open a public issue for a vulnerability. Describe the affected file or workflow, the impact
 and the steps to reproduce.
 

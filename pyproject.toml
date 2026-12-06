@@ -12,9 +12,9 @@ requires-python = ">=3.10"
 dependencies = []  # runtime engine is standard library only
 
 [project.urls]
-Homepage = "https://nullthrone.github.io/slop-check/"
-Repository = "https://github.com/nullthrone/slop-check"
-Issues = "https://github.com/nullthrone/slop-check/issues"
+Homepage = "https://t11z.github.io/slop-check/"
+Repository = "https://github.com/t11z/slop-check"
+Issues = "https://github.com/t11z/slop-check/issues"
 
 [project.optional-dependencies]
 dev = [
