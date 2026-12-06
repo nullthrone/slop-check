@@ -42,7 +42,7 @@ concurrency:
 
 jobs:
   release:
-    if: (github.repository == 'nullthrone/slop-check' || github.repository == 't11z/slop-check')
+    if: github.repository == 't11z/slop-check'
     runs-on: ubuntu-latest
     timeout-minutes: 20
     permissions:

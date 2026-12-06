@@ -11,26 +11,26 @@ exact quotes and a weighted verdict. They never claim that a text was written by
 ## Setup
 
 Download the file for your assistant from the latest release. The
-[capability matrix](https://nullthrone.github.io/slop-check/setup/) lists every supported product
+[capability matrix](https://t11z.github.io/slop-check/setup/) lists every supported product
 with the file to use and what the product does with the skill, and links a step-by-step guide for
 each. Keep the folder name `slop-check` when you unzip `slop-check.zip`.
 
 | Runtime | File |
 |---|---|
-| Claude apps, Claude Code, Claude API, Claude Agent SDK | [slop-check.zip](https://github.com/nullthrone/slop-check/releases/latest/download/slop-check.zip), uploaded as it is or unzipped into `~/.claude/skills/` |
-| ChatGPT, Codex, OpenAI API | [slop-check.zip](https://github.com/nullthrone/slop-check/releases/latest/download/slop-check.zip), uploaded, or unzipped into `~/.agents/skills/` for Codex |
-| Gemini Enterprise, Gemini CLI, Antigravity | [slop-check.zip](https://github.com/nullthrone/slop-check/releases/latest/download/slop-check.zip), uploaded to Gemini Enterprise, or unzipped into `~/.gemini/skills/` (Gemini CLI) or `~/.gemini/config/skills/` (Antigravity) |
-| Gemini app | [slop-check-lite.zip](https://github.com/nullthrone/slop-check/releases/latest/download/slop-check-lite.zip) |
-| GitHub Copilot | [slop-check.zip](https://github.com/nullthrone/slop-check/releases/latest/download/slop-check.zip), unzipped into `~/.copilot/skills/` or `.github/skills/` |
-| Microsoft 365 Copilot Chat, Agent Builder, Copilot Studio | [slop-check-flat.zip](https://github.com/nullthrone/slop-check/releases/latest/download/slop-check-flat.zip) |
-| Microsoft 365 Copilot Cowork | [slop-check-lite.zip](https://github.com/nullthrone/slop-check/releases/latest/download/slop-check-lite.zip) |
-| Mistral Vibe Work | The files of [slop-check-lite.zip](https://github.com/nullthrone/slop-check/releases/latest/download/slop-check-lite.zip), entered in the skill form |
-| Mistral Vibe CLI | [slop-check.zip](https://github.com/nullthrone/slop-check/releases/latest/download/slop-check.zip), unzipped into `~/.vibe/skills/` |
-| Cursor, OpenCode, goose, Devin Desktop, Amp, Zed, JetBrains Junie | [slop-check.zip](https://github.com/nullthrone/slop-check/releases/latest/download/slop-check.zip), unzipped into `~/.agents/skills/` |
-| Kiro | [slop-check.zip](https://github.com/nullthrone/slop-check/releases/latest/download/slop-check.zip), unzipped into `~/.kiro/skills/` |
-| Instruction fields of about 8,000 characters | [instructions.md](https://github.com/nullthrone/slop-check/releases/latest/download/instructions.md), at most 7,500 characters |
-| Knowledge or project files | [knowledge.md](https://github.com/nullthrone/slop-check/releases/latest/download/knowledge.md), the full catalog in one file |
-| API system messages | [system-prompt.md](https://github.com/nullthrone/slop-check/releases/latest/download/system-prompt.md), about 80,000 characters, too long for typical instruction fields |
+| Claude apps, Claude Code, Claude API, Claude Agent SDK | [slop-check.zip](https://github.com/t11z/slop-check/releases/latest/download/slop-check.zip), uploaded as it is or unzipped into `~/.claude/skills/` |
+| ChatGPT, Codex, OpenAI API | [slop-check.zip](https://github.com/t11z/slop-check/releases/latest/download/slop-check.zip), uploaded, or unzipped into `~/.agents/skills/` for Codex |
+| Gemini Enterprise, Gemini CLI, Antigravity | [slop-check.zip](https://github.com/t11z/slop-check/releases/latest/download/slop-check.zip), uploaded to Gemini Enterprise, or unzipped into `~/.gemini/skills/` (Gemini CLI) or `~/.gemini/config/skills/` (Antigravity) |
+| Gemini app | [slop-check-lite.zip](https://github.com/t11z/slop-check/releases/latest/download/slop-check-lite.zip) |
+| GitHub Copilot | [slop-check.zip](https://github.com/t11z/slop-check/releases/latest/download/slop-check.zip), unzipped into `~/.copilot/skills/` or `.github/skills/` |
+| Microsoft 365 Copilot Chat, Agent Builder, Copilot Studio | [slop-check-flat.zip](https://github.com/t11z/slop-check/releases/latest/download/slop-check-flat.zip) |
+| Microsoft 365 Copilot Cowork | [slop-check-lite.zip](https://github.com/t11z/slop-check/releases/latest/download/slop-check-lite.zip) |
+| Mistral Vibe Work | The files of [slop-check-lite.zip](https://github.com/t11z/slop-check/releases/latest/download/slop-check-lite.zip), entered in the skill form |
+| Mistral Vibe CLI | [slop-check.zip](https://github.com/t11z/slop-check/releases/latest/download/slop-check.zip), unzipped into `~/.vibe/skills/` |
+| Cursor, OpenCode, goose, Devin Desktop, Amp, Zed, JetBrains Junie | [slop-check.zip](https://github.com/t11z/slop-check/releases/latest/download/slop-check.zip), unzipped into `~/.agents/skills/` |
+| Kiro | [slop-check.zip](https://github.com/t11z/slop-check/releases/latest/download/slop-check.zip), unzipped into `~/.kiro/skills/` |
+| Instruction fields of about 8,000 characters | [instructions.md](https://github.com/t11z/slop-check/releases/latest/download/instructions.md), at most 7,500 characters |
+| Knowledge or project files | [knowledge.md](https://github.com/t11z/slop-check/releases/latest/download/knowledge.md), the full catalog in one file |
+| API system messages | [system-prompt.md](https://github.com/t11z/slop-check/releases/latest/download/system-prompt.md), about 80,000 characters, too long for typical instruction fields |
 
 ## What it checks
 
@@ -97,7 +97,7 @@ of the corpora before they merge. Details: [docs/governance.md](docs/governance.
 
 Pull requests that add patterns, sources or language realizations merge automatically once the
 checks pass. Start with [CONTRIBUTING.md](CONTRIBUTING.md). Questions and false positives go to the
-[issue tracker](https://github.com/nullthrone/slop-check/issues). Security reports: [SECURITY.md](SECURITY.md).
+[issue tracker](https://github.com/t11z/slop-check/issues). Security reports: [SECURITY.md](SECURITY.md).
 
 ## License
 
