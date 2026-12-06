@@ -200,7 +200,7 @@ you could not see or read under Not evaluated.
 - Suggestions propose wording for the quoted passage. They are no rewrite of the whole text.
 
 Report false positives or propose new patterns at
-https://github.com/nullthrone/slop-check/issues.
+https://github.com/t11z/slop-check/issues.
 
 ---
 
