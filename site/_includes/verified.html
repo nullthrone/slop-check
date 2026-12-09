@@ -1,11 +1,14 @@
 {%- if page.verified %}
-<section class="verified" aria-labelledby="verified-against">
-  <h2 class="verified__title" id="verified-against">Verified against</h2>
-  <p class="verified__meta">Official documentation, read on {{ page.checked | date: "%Y-%m-%d" }}. Menus change; if a step no longer matches, the linked page is the authority.</p>
-  <ul class="verified__list">
-    {%- for source in page.verified %}
-    <li><a href="{{ source.url }}">{{ source.title }}</a></li>
-    {%- endfor %}
-  </ul>
-</section>
+<aside class="ts-callout verified" role="note" aria-labelledby="verified-against">
+  <span class="ts-callout__icon"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="7" stroke="currentColor"></circle><circle cx="8" cy="8" r="2" fill="currentColor"></circle></svg></span>
+  <div>
+    <b class="ts-callout__title" id="verified-against">Verified against official documentation, read on {{ page.checked | date: "%Y-%m-%d" }}.</b>
+    Menus change; if a step no longer matches, the linked page is the authority.
+    <ul class="verified__list">
+      {%- for source in page.verified %}
+      <li><a class="ts-link" href="{{ source.url }}">{{ source.title }}</a></li>
+      {%- endfor %}
+    </ul>
+  </div>
+</aside>
 {%- endif %}
