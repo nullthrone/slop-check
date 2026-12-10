@@ -31,6 +31,19 @@ jobs:
         with:
           persist-credentials: false
 
+      - name: Check the Deep Field copy against its release
+        # site/assets/deepfield/ must equal dist/, the standalone scene and the three.js it runs
+        # on from the t11z/deepfield tag named in its version.json, byte for byte.
+        run: |
+          set -euo pipefail
+          v=$(jq -r .version site/assets/deepfield/version.json)
+          git clone --quiet --depth 1 --branch "v$v" https://github.com/t11z/deepfield.git "$RUNNER_TEMP/deepfield"
+          d="$RUNNER_TEMP/deepfield" ref="$RUNNER_TEMP/ref"
+          mkdir -p "$ref"
+          cp -r "$d/dist/tokens.css" "$d/dist/bundle.css" "$d/dist/version.json" "$d/dist/fonts" \
+            "$d/source/standalone/scene.js" "$d/reference/_runtime/three.min.js" "$ref/"
+          diff -r "$ref" site/assets/deepfield
+
       - name: Configure Pages
         uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
 

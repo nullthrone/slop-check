@@ -3,34 +3,28 @@ layout: default
 ---
 <main id="main" class="main">
   <div class="container">
-    <header class="page-head">
-      {%- if page.eyebrow %}
-      <p class="eyebrow">{{ page.eyebrow }}</p>
-      {%- endif %}
-      <h1 class="page-head__title">{{ page.title }}</h1>
-      {%- if page.lead %}
-      <p class="lead">{{ page.lead }}</p>
-      {%- endif %}
-    </header>
-    {% include steprule.html %}
     {%- if page.aside == 'setup' %}
     <div class="with-aside">
-      <nav class="aside" aria-label="Setup guides">
-        <p class="aside__title">Setup guides</p>
-        <ul class="aside__list">
-          <li><a class="aside__link" href="{{ '/setup/' | relative_url }}"{% if page.url == '/setup/' %} aria-current="page"{% endif %}>Overview</a></li>
-          {%- for p in site.data.providers %}
-          <li><a class="aside__link" href="{{ p.url | relative_url }}"{% if page.url == p.url %} aria-current="page"{% endif %}>{{ p.name }}</a></li>
-          {%- endfor %}
-        </ul>
+      <nav class="ts-sidenav aside" aria-label="Setup guides" data-register="compact">
+        <div class="ts-sidenav__label ts-label">Setup guides</div>
+        <a class="ts-sidenav__item" href="{{ '/setup/' | relative_url }}"{% if page.url == '/setup/' %} aria-current="page"{% endif %}><i class="ts-sidenav__dot" aria-hidden="true"></i>Overview</a>
+        {%- for p in site.data.providers %}
+        <a class="ts-sidenav__item" href="{{ p.url | relative_url }}"{% if page.url == p.url %} aria-current="page"{% endif %}><i class="ts-sidenav__dot" aria-hidden="true"></i>{{ p.name }}</a>
+        {%- endfor %}
       </nav>
-      <article class="prose">
+      <article class="ts-prose prose">
+        {%- if page.eyebrow %}<div class="ts-label">{{ page.eyebrow }}</div>{% endif %}
+        <h1>{{ page.title }}</h1>
+        {%- if page.lead %}<p class="ts-lead">{{ page.lead }}</p>{% endif %}
         {{ content }}
         {%- include verified.html %}
       </article>
     </div>
     {%- else %}
-    <article class="prose">
+    <article class="ts-prose prose">
+      {%- if page.eyebrow %}<div class="ts-label">{{ page.eyebrow }}</div>{% endif %}
+      <h1>{{ page.title }}</h1>
+      {%- if page.lead %}<p class="ts-lead">{{ page.lead }}</p>{% endif %}
       {{ content }}
       {%- include verified.html %}
     </article>
